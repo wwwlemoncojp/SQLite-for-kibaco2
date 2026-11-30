@@ -17,7 +17,8 @@ while True:
         break
     choice = input("\nこの内容を削除しますか？[Y/n]>>")
     if choice == "Y":
-        
+        # 削除を追加
+
 
 conn.commit()
 conn.close()
