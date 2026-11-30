@@ -108,6 +108,40 @@ while True:
             print("完了しました")
         else:
             print("まだ他にできることはありません;;")
+    elif choice == "4":
+        print("何を削除する？\n")
+        print("1:授業\n2:履修\n3:学生\n4:教員\n")
+        choice = input("\n番号を入力>>").strip()
+        if choice == "1":
+            print("授業情報を削除します\n")
+            command = ["python", "delete_lesson.py", " "]
+            proc = subprocess.Popen(command)
+            result = proc.communicate() # 
+        
+            print("完了しました\n")
+        elif choice == "2":
+            print("履修を手打ちで入力します")
+            command = ["python", "import_enroll.py", " "]
+            proc = subprocess.Popen(command)
+            result = proc.communicate()
+        
+            print("完了しました\n")
+        elif choice == "3":
+            print("学生をCSVから入力します")
+            command = ["python", "import_student.py", " "]
+            proc = subprocess.Popen(command)
+            result = proc.communicate()
+        
+            print("完了しました\n")
+        elif choice == "4":
+            print("教員をCSVから入力します")
+            command = ["python", "import_teacher.py", " "]
+            proc = subprocess.Popen(command)
+            result = proc.communicate()
+        
+            print("完了しました")
+        else:
+            print("まだ他にできることはありません;;")
     elif choice == "0":
         print("終了します\n")
         exit()
