@@ -2,12 +2,13 @@ import sqlite3
 import pandas as pd
 
 # pandasでカレントディレクトリにあるcsvファイルを読み込む
-# csvには、1列目にID, 2列目にname, 3列目にaddressが入っているとする。
-df = pd.read_csv('lessonList.csv', encoding="cp932")
+# csvには、1列目にID, 2列目にname, 3列目にteacher, 4列目にtypeが入っている。
+# 末尾の空欄列は読み込まず、4列だけを使用する。
+df = pd.read_csv('lessonList.csv', encoding="cp932", usecols=range(4))
 
 # カラム名（列ラベル）を作成。csv file内にcolumn名がある場合は、下記は不要
 # pandasが自動で1行目をカラム名として認識してくれる。
-df.columns = ['ID', 'name', 'teacher']
+df.columns = ['ID', 'name', 'teacher', 'type']
 
 dbname = 'kibaco2.sqlite3'
 
@@ -25,3 +26,9 @@ for row in cur.execute(select_sql):
 
 cur.close()
 conn.close()
+
+# 0:共通基礎科目
+# 1:必修
+# 2:コース専門科目
+# 3:領域専門科目
+# 4:その他
